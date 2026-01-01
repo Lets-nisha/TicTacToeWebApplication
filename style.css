@@ -1,0 +1,223 @@
+/* Revamped Interactive & Attractive CSS for Tic-Tac-Toe */
+
+/* ===== Base Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #a5e3ff, #d8b4fe, #f9a8d4);
+  background-size: 300% 300%;
+  animation: gradientMove 10s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  color: #000;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+header h1 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 5px;
+  color: #000;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* ===== Main Wrapper ===== */
+.game-wrap {
+  width: 100%;
+  max-width: 950px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0px 15px 35px rgba(0,0,0,0.25);
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 20px;
+}
+
+/* ===== Controls Section ===== */
+.controls {
+  padding: 20px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 18px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.controls label {
+  font-weight: 600;
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.controls input[type="radio"] {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.buttons button {
+  width: calc(50% - 10px);
+  padding: 12px;
+  margin: 5px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff63, #ffffff38);
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .25s ease;
+  backdrop-filter: blur(8px);
+}
+
+.buttons button:hover {
+  transform: translateY(-4px) scale(1.03);
+  background: rgba(255,255,255,0.35);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.buttons button:active {
+  transform: scale(.98);
+}
+
+/* ===== Status ===== */
+.status {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+}
+
+.score {
+  margin-top: 5px;
+  font-size: 15px;
+  color: #000;
+}
+
+/* ===== Board Area ===== */
+.board-area {
+  background: rgba(255,255,255,0.12);
+  padding: 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  gap: 20px;
+  position: relative;
+}
+
+.drag-handle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255,255,255,0.25);
+  padding: 5px 12px;
+  border-radius: 10px;
+  font-size: 10px;
+  cursor: grab;
+  color: #111111;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.25);
+}
+
+.drag-handle:active { cursor: grabbing; }
+
+/* ===== Board ===== */
+.board {
+  width: 340px;
+  height: 340px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  grid-template-rows: repeat(3,1fr);
+  gap: 12px;
+}
+
+.cell {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  font-weight: 700;
+  color: #131212;
+  cursor: pointer;
+  transition: all .25s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+.cell:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+  background: rgba(255,255,255,0.35);
+}
+
+.mark-X { color: #72b4ff; text-shadow: 0 0 12px #72b4ff; }
+.mark-O { color: #ff94c2; text-shadow: 0 0 12px #ff94c2; }
+
+.cell.win {
+  outline: 4px solid rgba(255,255,255,0.55);
+  transform: scale(1.08);
+  box-shadow: 0 14px 30px rgba(255,255,255,0.4);
+}
+
+/* ===== Drag Palette ===== */
+.palette {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+
+.palette-item {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 700;
+  cursor: grab;
+  transition: all .2s;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.palette-item[data-mark="X"] {
+  background: linear-gradient(135deg, #79c2ff, #4da0ff);
+  color: #000;
+}
+
+.palette-item[data-mark="O"] {
+  background: linear-gradient(135deg, #ffa1d6, #ff6fb8);
+  color: #000;
+}
+
+.palette-item:hover {
+  transform: translateY(-4px) scale(1.08);
+}
+
+.palette-item:active { cursor: grabbing; transform: scale(.95); }
+
+.palette small { color: #000; opacity: 0.8; text-align: center; }
+
+/* ===== Responsive ===== */
+@media (max-width: 850px) {
+  .game-wrap { grid-template-columns: 1fr; }
+  .board { width: 300px; height: 300px; }
+  .cell { font-size: 48px; }
+  .palette { flex-direction: row; }
+}
